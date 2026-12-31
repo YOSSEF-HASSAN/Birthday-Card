@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5efe6" />
+  <title>Happy birthday, Ghada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Cover -->
+  <section id="welcomeOverlay" class="welcome-overlay" aria-label="Birthday card cover">
+    <div class="welcome-card">
+      <p class="cover-date">January 1</p>
+      <div class="cover-mark" aria-hidden="true">¼</div>
+      <h1 class="welcome-title">Happy birthday,<br />Ghada.</h1>
+      <p class="welcome-sub">Made you a small page. Best with sound on.</p>
+      <button id="openGiftBtn" class="btn-primary" type="button">Open</button>
+    </div>
+  </section>
+
+  <!-- Minimal Sound Toggle -->
+  <div class="music-fab-wrap" id="musicControls" hidden>
+    <button
+      id="musicToggleBtn"
+      class="music-fab"
+      type="button"
+      aria-label="Toggle birthday tune"
+      aria-pressed="true"
+    >
+      <span class="sound-dot" aria-hidden="true"></span>
+      <span id="musicLabel">Sound on</span>
+    </button>
+  </div>
+
+  <!-- Main Letter Layout -->
+  <main id="mainContent" class="page" hidden>
+    <!-- Header -->
+    <header class="hero">
+      <p class="meta-line">January 1 &middot; Quarter century</p>
+      <h2 class="hero-title">Happy birthday, Ghada.</h2>
+      <p class="hero-lead">
+        150 cm tall and still somehow the loudest person in the room.
+        Glad we have you around.
+      </p>
+    </header>
+
+    <hr class="divider" />
+
+    <!-- Simple Notes About Her -->
+    <section class="notes-section" aria-labelledby="notesHeading">
+      <h3 id="notesHeading" class="section-label">A few honest things</h3>
+
+      <ul class="notes-list">
+        <li>
+          <h4>Good advice</h4>
+          <p>
+            Sometimes we really mess things up and act completely irrationally, but then you come along and make everything better—helping us forget that, at times, you actually join in and make the mess even worse! But maybe that’s exactly why we love you: because you’re just being your authentic self.
+          </p>
+        </li>
+        <li>
+          <h4>Actually funny</h4>
+          <p>
+            Sometimes your jokes are genuinely great, and other times we have no idea how we ended up laughing this hard over nothing. Either way, even the slowest, heaviest days feel a little lighter when you’re around—and we really wouldn’t want it any other way.
+          </p>
+        </li>
+        <li>
+          <h4>Too much energy</h4>
+          <p>
+            Some days you’re full of life, and other days—more often, actually—you’re like a panda. I truly hope you feel more energetic in the coming period and that your sorrows begin to fade.
+          </p>
+        </li>
+        <li>
+          <h4>Our older friend</h4>
+          <p>
+            You act like it’s no big deal, yet somehow you’re always the one checking in, listening to our nonsense, and quietly looking out for all of us. Even when you’re carrying a lot yourself, you still show up—and I hope you know we notice it and appreciate you more than we say.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Cake & Wish -->
+    <section class="cake-section" id="cakeSection" aria-labelledby="cakeHeading">
+      <div class="cake-header">
+        <h3 id="cakeHeading" class="cake-title">Blow out the candles</h3>
+        <p class="candle-counter" id="candleCounter">
+          <span id="litCountText">All lit</span>
+        </p>
+      </div>
+
+      <div class="cake-stage" id="cakeStage">
+        <div class="stage-ambient-glow" id="stageGlow" aria-hidden="true"></div>
+        <div id="windLayer" class="wind-layer" aria-hidden="true"></div>
+
+        <div class="cake-wrapper" id="cakeWrapper">
+          <!-- Gold 1/4 Topper -->
+          <div class="topper-mark" aria-hidden="true">
+            <span class="topper-pill">¼</span>
+            <span class="topper-stick"></span>
+          </div>
+
+          <!-- Top Tier (oval 3D top + cylindrical body) -->
+          <div class="cake-tier tier-top">
+            <div class="tier-oval oval-top">
+              <div class="candles-row candles-row-top" id="candlesTop" aria-label="Top row of candles"></div>
+            </div>
+            <div class="tier-body body-top">
+              <div class="frosting frosting-top"></div>
+              <div class="cherry ch-1" aria-hidden="true"></div>
+              <div class="cherry ch-2" aria-hidden="true"></div>
+              <div class="cherry ch-3" aria-hidden="true"></div>
+              <div class="tier-shading" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Middle Tier -->
+          <div class="cake-tier tier-mid">
+            <div class="tier-oval oval-mid">
+              <div class="candles-row candles-row-mid" id="candlesMid" aria-label="Middle row of candles"></div>
+            </div>
+            <div class="tier-body body-mid">
+              <div class="frosting frosting-mid"></div>
+              <span class="sprinkle sp-1" aria-hidden="true"></span>
+              <span class="sprinkle sp-2" aria-hidden="true"></span>
+              <span class="sprinkle sp-3" aria-hidden="true"></span>
+              <span class="sprinkle sp-4" aria-hidden="true"></span>
+              <span class="sprinkle sp-5" aria-hidden="true"></span>
+              <span class="sprinkle sp-6" aria-hidden="true"></span>
+              <span class="sprinkle sp-7" aria-hidden="true"></span>
+              <div class="tier-shading" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Tier -->
+          <div class="cake-tier tier-bot">
+            <div class="tier-oval oval-bot">
+              <div class="candles-row candles-row-bot" id="candlesBot" aria-label="Bottom row of candles"></div>
+            </div>
+            <div class="tier-body body-bot">
+              <div class="frosting frosting-bot"></div>
+              <div class="cream-ribbon" aria-hidden="true"></div>
+              <span class="sprinkle sp-8" aria-hidden="true"></span>
+              <span class="sprinkle sp-9" aria-hidden="true"></span>
+              <span class="sprinkle sp-10" aria-hidden="true"></span>
+              <span class="sprinkle sp-11" aria-hidden="true"></span>
+              <div class="tier-shading" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Realistic Ceramic Cake Stand -->
+          <div class="cake-stand" aria-hidden="true">
+            <div class="stand-plate"></div>
+            <div class="stand-lip"></div>
+            <div class="stand-stem"></div>
+            <div class="stand-base"></div>
+            <div class="stand-shadow"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wish-box" id="wishBox">
+        <!-- Step 1 -->
+        <div id="wishStep1" class="wish-step">
+          <p class="wish-instruction">
+            Think of a wish in your head first. Don't type it anywhere.
+          </p>
+          <button id="wishReadyBtn" class="btn-primary" type="button">
+            I made one
+          </button>
+        </div>
+
+        <!-- Step 2: Mic always active -->
+        <div id="wishStep2" class="wish-step" hidden>
+          <div class="mic-live-badge" id="micLiveBadge">
+            <span class="mic-dot" aria-hidden="true"></span>
+            <span id="micLabel">Listening... blow into your mic</span>
+          </div>
+          <p class="wish-instruction" id="micStatus">
+            Hold your phone close and blow steadily to put out the flames.
+          </p>
+          <div class="mic-meter-track" aria-label="Breath level">
+            <div id="micMeterFill" class="mic-meter-fill"></div>
+          </div>
+          <div class="blow-actions">
+            <button id="retryMicBtn" class="btn-secondary" type="button" hidden>
+              Enable microphone
+            </button>
+            <button id="blowBtn" class="btn-fallback" type="button">
+              Tap to blow (if mic is blocked)
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="wishStep3" class="wish-step" hidden>
+          <p class="done-heading">Done.</p>
+          <p class="wish-instruction">
+            Hope it comes true. Have a really good year, Ghada.
+          </p>
+          <button id="relightBtn" class="btn-secondary" type="button">
+            Light them again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Honest Disclaimer Card -->
+    <section class="disclaimer-card" aria-labelledby="disclaimerHeading">
+      <h3 id="disclaimerHeading" class="disclaimer-title">Quick disclaimer</h3>
+      <p class="disclaimer-text">
+        I'm honestly not great at talking about my feelings, so if any of this
+        sounded cringey, forgive me. I just really wanted to do something nice
+        for you.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Closing -->
+    <section class="closing" aria-label="Closing note">
+      <p class="closing-text">
+        Thanks for the laughs, the honest talks, and putting up with all of us.
+        Happy New Year too.
+      </p>
+      <div class="closing-row">
+        <span class="closing-sign">For Ghada &middot; Jan 1</span>
+        <button id="confettiBtn" class="btn-link" type="button">Throw confetti</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
